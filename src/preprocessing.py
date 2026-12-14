@@ -2,6 +2,8 @@
 import html
 import re
 
+import pandas as pd
+
 _URL_RE = re.compile(r"https?://\S+|www\.\S+", flags=re.IGNORECASE)
 _HTML_RE = re.compile(r"<[^>]+>")
 _WHITESPACE_RE = re.compile(r"\s+")
@@ -13,7 +15,8 @@ def clean_text(value: object) -> str:
     This intentionally avoids stopword removal. Words such as 'tidak', 'bukan',
     and 'belum' can reverse the meaning of a review.
     """
-    if value is None:
+    # pandas reads empty CSV cells as NaN, which str() would turn into "nan".
+    if pd.api.types.is_scalar(value) and pd.isna(value):
         return ""
     text = html.unescape(str(value))
     text = _HTML_RE.sub(" ", text)
