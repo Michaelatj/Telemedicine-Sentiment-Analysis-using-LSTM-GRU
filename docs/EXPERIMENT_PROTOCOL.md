@@ -15,7 +15,7 @@ Three-class sentiment classification using the `review` text only:
 1. Confirm dataset version and expected columns.
 2. Inspect missing values, duplicate reviews, duplicate rows, and identical texts with conflicting labels.
 3. Normalize text conservatively: lowercase, remove HTML and URLs, normalize whitespace. Preserve negation words and do not apply stemming or stopword removal in the primary experiment.
-4. Group identical cleaned review texts before splitting so the same text does not appear in more than one partition.
+4. Group review texts that are identical after punctuation is ignored before splitting so the same text does not appear in more than one partition.
 5. Use the provided deterministic `StratifiedGroupKFold` assignment (20 folds: 14 train, 3 validation, 3 test) as the initial approximately 70/15/15 split. Report actual row proportions and class distributions. If any class is missing from a partition or the split is substantially imbalanced, stop and review the split rather than silently changing it.
 6. Fit the Keras tokenizer on training text only. Save the tokenizer JSON and the selected maximum sequence length; reuse them for both recurrent models.
 7. Fit TF-IDF only on training text. Reuse the fitted vectorizer to transform validation and test text.
@@ -24,7 +24,7 @@ Three-class sentiment classification using the `review` text only:
 
 | Setting | Initial value |
 |---|---:|
-| Vocabulary cap | 20,000 tokens |
+| Vocabulary cap | 8,000 tokens |
 | Embedding dimension | 100 |
 | Recurrent units | 64 |
 | Dropout | 0.30 |
